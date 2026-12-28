@@ -2,14 +2,14 @@
 
 @font-face {
   font-family: "Iosevka Nerd Font";
-  src: url(assets/iosevka-nerd-font-regular.woff2) format("woff2");
+  src: url(assets/fonts/iosevka-nerd-font-regular.woff2) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Iosevka Nerd Font";
-  src: url(assets/iosevka-nerd-font-medium.woff2) format("woff2");
+  src: url(assets/fonts/iosevka-nerd-font-medium.woff2) format("woff2");
   font-weight: 500;
   font-display: swap;
 }
@@ -34,9 +34,6 @@
   --link: #25b0bc;
   --hover: #2e303e80;
   --selection: #6c6f934d;
-
-  --inset: clamp(28px, 4vw, 48px);
-  font: 400 16px/1.55 "Iosevka Nerd Font", monospace;
 }
 
 /* Sunrise — Horizon Bright */
@@ -59,6 +56,22 @@
   --link: #8a31b9;
   --hover: #f9cbbe80;
   --selection: #f9cec380;
+}
+
+/* Shared sizing. Smaller screens override these defaults below. */
+
+:root {
+  --window-width: 760px;
+  --window-height: 488px;
+  --window-radius: 15px;
+  --inset: clamp(28px, 4vw, 48px);
+  --logo-width: 315px;
+  --jinkay-width: 115px;
+
+  --font-size: 16px;
+  --line-height: 1.55;
+  --terminal-font-size: 0.9rem;
+  font: 400 var(--font-size)/var(--line-height) "Iosevka Nerd Font", monospace;
 }
 
 /* Page layout and shared controls */
@@ -127,17 +140,17 @@ a:hover {
 /* Terminal window */
 
 main {
-  width: min(760px, 92vw);
+  width: min(var(--window-width), 92vw);
   padding: 20px 0;
 }
 
 .window {
   display: flex;
   flex-direction: column;
-  height: min(488px, calc(100vh - 92px));
-  height: min(488px, calc(100dvh - 92px));
+  height: min(var(--window-height), calc(100vh - 92px));
+  height: min(var(--window-height), calc(100dvh - 92px));
   border: 1px solid var(--edge);
-  border-radius: 15px;
+  border-radius: var(--window-radius);
   overflow: hidden;
   background: var(--panel);
 }
@@ -281,7 +294,7 @@ main.expanded {
 }
 
 h1 {
-  width: min(315px, 63%);
+  width: min(var(--logo-width), 63%);
   color: var(--accent);
 }
 
@@ -289,7 +302,7 @@ h1 {
 
 #pup {
   position: relative;
-  width: 115px;
+  width: var(--jinkay-width);
   margin-inline-end: 2%;
 }
 
@@ -364,7 +377,7 @@ h1 {
 .flags {
   width: fit-content;
   display: grid;
-  font-size: 0.9rem;
+  font-size: var(--terminal-font-size);
 }
 
 .flags button {
@@ -395,7 +408,7 @@ strong {
 
 #log {
   overflow-wrap: anywhere;
-  font-size: 0.9rem;
+  font-size: var(--terminal-font-size);
   color: var(--accent);
 }
 
@@ -412,7 +425,7 @@ strong {
 }
 
 #log .result {
-  font-size: 0.9rem;
+  font-size: var(--terminal-font-size);
   margin-top: 4px;
   color: var(--copy);
   max-width: 68ch;
@@ -476,13 +489,13 @@ strong {
   min-height: 60px;
   border-top: 1px solid var(--divider);
   cursor: text;
-  font-size: 0.9rem;
+  font-size: var(--terminal-font-size);
 }
 
 .prompt {
   white-space: nowrap;
   color: var(--prompt);
-  font-size: 0.9rem;
+  font-size: var(--terminal-font-size);
   font-weight: 500;
   cursor: text;
 }
@@ -609,11 +622,11 @@ kbd {
 @media (max-width: 740px) {
   :root {
     --inset: 28px;
-    font-size: 15px;
+    --font-size: 15px;
+    --jinkay-width: 94px;
   }
 
   #pup {
-    width: 94px;
     margin-inline-end: 0;
   }
 
@@ -631,7 +644,8 @@ kbd {
 @media (max-width: 570px) {
   :root {
     --inset: 21px;
-    font-size: 14px;
+    --font-size: 14px;
+    --window-radius: 12px;
   }
 
   main {
@@ -640,8 +654,7 @@ kbd {
   }
 
   .window {
-    height: min(488px, calc(100dvh - 82px));
-    border-radius: 12px;
+    height: min(var(--window-height), calc(100dvh - 82px));
   }
 
   header {
@@ -681,7 +694,7 @@ kbd {
   }
 
   #pup {
-    width: min(94px, 29%);
+    width: min(var(--jinkay-width), 29%);
   }
 
   #hint {

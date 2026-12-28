@@ -97,7 +97,7 @@
               </button>
             </div>
 
-            <!-- The help command also uses these flag buttons. -->
+            <!-- Static fallback until the featured commands load. -->
             <p id="hint">Type or click a flag to run it</p>
 
             <div class="flags">
@@ -184,6 +184,10 @@
       </noscript>
     </main>
 
-    <script src="terminal.js"></script>
+    <!-- Classic scripts keep the portfolio usable when index.html is opened directly. -->
+    <script src="js/portfolio.js"></script>
+    <script src="js/commands.js"></script>
+    <script src="js/jinkay.js"></script>
+    <script src="js/terminal.js"></script>
   </body>
 </html>

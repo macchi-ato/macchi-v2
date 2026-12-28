@@ -283,7 +283,7 @@ function renderResult(command, result) {
 
     case "resume":
       line(
-        link("View résumé (PDF)", resume),
+        link("View resume (PDF)", resume),
         "   ",
         link("Download PDF ↓", resume, true)
       )

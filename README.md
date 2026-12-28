@@ -1,6 +1,6 @@
 # macchi ~ terminal portfolio
 
-Hello, welcome to the second version of "macchi", my developer portfolio.
+Hello, welcome to the second iteration of macchi, my developer portfolio.
 
 To keep things simple, it's built with plain JavaScript, HTML and CSS. No installation or server is required.
 

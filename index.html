@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="sunset">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    >
+    <meta name="theme-color" content="#16161c">
+    <meta
+      name="description"
+      content="A tiny interactive terminal for Martin Vidal Garibay’s projects, résumé, and contact information."
+    >
+    <title>macchi</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231c1e26' width='32' height='32' rx='6'/%3E%3Cpath d='m6 8 8 8-8 8m10-1h10' fill='none' stroke='%23e95678' stroke-width='3'/%3E%3C/svg%3E"
+    >
+    <link rel="stylesheet" href="terminal.css">
+  </head>
+
+  <body>
+    <main>
+      <section class="window" aria-label="Martin’s portfolio terminal">
+
+        <!-- Window title and controls -->
+        <header>
+          <div class="lights" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+
+          <div class="caption">
+            <span class="icon folder" aria-hidden="true">&#xF0256;</span>
+            macchi/home
+          </div>
+
+          <div class="actions">
+            <button id="theme" aria-label="Change theme" title="Change theme">
+              <span class="icon" aria-hidden="true">&#xF1396;</span>
+            </button>
+
+            <button
+              id="expand"
+              aria-label="Maximize window"
+              title="Maximize window"
+              aria-pressed="false"
+            >
+              <span class="icon maximize" aria-hidden="true">&#xF0293;</span>
+              <span class="icon restore" aria-hidden="true">&#xF0294;</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="screen">
+          <div id="output" role="region" tabindex="0" aria-label="Terminal output">
+            <!-- Wordmark and pixel art -->
+            <div class="banner">
+              <h1 aria-label="macchi">
+                <svg viewBox="0 0 46 10" aria-hidden="true">
+                  <defs>
+                    <path
+                      id="letters"
+                      fill-rule="evenodd"
+                      d="
+                        M0 3h4v1h1V3h4v1h1v5H8V5H6v4H4V5H2v4H0Z
+                        M12 3h5v1h1v5h-6V8h-1V6h1V5h4V4h-4Zm1 4v1h3V7Z
+                        M20 3h5v2h-4v2h4v2h-5V8h-1V4h1Z
+                        M27 3h5v2h-4v2h4v2h-5V8h-1V4h1Z
+                        M33 0h2v3h4v1h1v5h-2V5h-3v4h-2Z
+                        M42 0h2v2h-2Zm-1 3h3v4h2v2h-5V7h1V5h-1Z"
+                    />
+
+                    <pattern
+                      id="scan"
+                      width="1"
+                      height=".42"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <rect width="1" height=".075" fill="#16161c" opacity=".15" />
+                    </pattern>
+                  </defs>
+                  <use href="#letters" fill="var(--shadow-ink)" y=".8" />
+                  <use href="#letters" fill="currentColor" />
+                  <use href="#letters" fill="url(#scan)" />
+                </svg>
+              </h1>
+
+              <button id="pup" title="Pet Jinkay" aria-label="Pet Jinkay">
+                <svg
+                  id="dog"
+                  viewBox="0 0 32 26"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                ></svg>
+              </button>
+            </div>
+
+            <!-- The help command also uses these flag buttons. -->
+            <p id="hint">Type or click a flag to run it</p>
+
+            <div class="flags">
+              <button data-flag="about">
+                <strong>--about</strong>
+                <span>About me</span>
+              </button>
+
+              <button data-flag="projects">
+                <strong>--projects</strong>
+                <span>Selected projects</span>
+              </button>
+
+              <button data-flag="resume">
+                <strong>--resume</strong>
+                <span>View my résumé</span>
+              </button>
+
+              <button data-flag="contact">
+                <strong>--contact</strong>
+                <span>Get in touch</span>
+              </button>
+            </div>
+
+            <!-- New commands and their results appear here. -->
+            <div
+              id="log"
+              role="log"
+              aria-label="Command history"
+              aria-live="polite"
+              aria-relevant="additions"
+            ></div>
+          </div>
+
+          <!-- Command prompt -->
+          <form id="command">
+            <label for="input" class="prompt"><span>guest@macchi</span> <b>~❯</b></label>
+
+            <div class="entry empty">
+              <!-- Keep these spans adjacent. The ghost text preserves whitespace. -->
+              <div class="ghost" aria-hidden="true"><span id="measure"></span><span id="completion"></span></div>
+
+              <input
+                id="input"
+                type="text"
+                aria-label="Portfolio command"
+                aria-describedby="hint"
+                autocapitalize="none"
+                autocomplete="off"
+                spellcheck="false"
+                autocorrect="off"
+                enterkeyhint="go"
+                maxlength="96"
+              >
+            </div>
+
+            <button
+              type="submit"
+              disabled
+              class="send"
+              aria-label="Run command"
+              title="Run command"
+            >
+              <span class="icon return" aria-hidden="true">&#xF0311;</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Keyboard shortcuts -->
+      <footer aria-label="Keyboard shortcuts">
+        <button data-action="complete"><kbd>Tab</kbd> complete</button>
+        <button data-action="history"><kbd>↑ ↓</kbd> history</button>
+        <button data-action="clear"><kbd>Ctrl L</kbd> clear</button>
+        <button data-flag="help"><kbd>--help</kbd> all flags</button>
+      </footer>
+
+      <div class="sr" role="status" id="status"></div>
+
+      <noscript>
+        This interactive demo needs JavaScript!
+        <a href="assets/vidalgmartin_resume.pdf">View résumé</a>
+        or <a href="https://github.com/macchi-ato">open GitHub</a>.
+      </noscript>
+    </main>
+
+    <script src="terminal.js"></script>
+  </body>
+</html>

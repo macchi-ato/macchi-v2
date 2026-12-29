@@ -4,6 +4,7 @@ const find = selector => document.querySelector(selector)
 const input = find("#input")
 const form = find("#command")
 const output = find("#output")
+const currentFolder = find("#current-folder")
 const welcome = find("#welcome")
 const log = find("#log")
 const statusLine = find("#status")
@@ -86,6 +87,7 @@ function run(raw) {
   if (command?.name === "clear") {
     log.replaceChildren()
     welcome.hidden = false
+    currentFolder.textContent = "home"
     output.scrollTop = 0
     statusLine.textContent = "Terminal cleared"
   } else {
@@ -99,8 +101,12 @@ function run(raw) {
 
     const result = document.createElement("div")
     result.className = "result"
-    if (command) command.render(result)
-    else showUnknown(result)
+    if (command) {
+      currentFolder.textContent = command.name
+      command.render(result)
+    } else {
+      showUnknown(result)
+    }
 
     article.append(result)
     log.append(article)

@@ -20,7 +20,6 @@
   color-scheme: dark;
   --desktop: #16161c;
   --dots: #d5d8da14;
-  --halo: #6c6f931a;
   --panel: #1c1e26;
   --chrome: #232530;
   --edge: #6c6f934d;
@@ -42,7 +41,6 @@
   color-scheme: light;
   --desktop: #fadad1;
   --dots: #1a1c231a;
-  --halo: #fdf0edb3;
   --panel: #fdf0ed;
   --chrome: #fadad1;
   --edge: #1a1c2326;
@@ -86,9 +84,7 @@ body {
   margin: 0;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(ellipse at center, var(--halo), transparent 70%),
-    radial-gradient(circle, var(--dots) 1px, transparent 1.1px) center / 24px 24px var(--desktop);
+  background: radial-gradient(circle, var(--dots) 1px, transparent 1.1px) center / 24px 24px var(--desktop);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
 }

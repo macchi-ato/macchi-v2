@@ -210,7 +210,17 @@ document.addEventListener("keydown", event => {
   if (event.ctrlKey && event.key.toLowerCase() === "l") {
     event.preventDefault()
     run("clear")
+    return
   }
+
+  // Focus before the browser inserts the first character so typing stays native.
+  if (event.defaultPrevented || event.isComposing) return
+  if (event.ctrlKey || event.metaKey || event.altKey) return
+  if (event.key.length !== 1 || event.key === " ") return
+  if (event.target.isContentEditable || event.target.matches("input, textarea, select")) return
+  if (!window.getSelection().isCollapsed) return
+
+  focusPrompt()
 })
 
 // Flag buttons and shortcut controls

@@ -409,8 +409,11 @@ strong {
 }
 
 #log article {
-  margin-top: 24px;
   animation: appear .16s both;
+}
+
+#log article + article {
+  margin-top: 24px;
 }
 
 @keyframes appear {

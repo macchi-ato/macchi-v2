@@ -4,6 +4,7 @@ const find = selector => document.querySelector(selector)
 const input = find("#input")
 const form = find("#command")
 const output = find("#output")
+const welcome = find("#welcome")
 const log = find("#log")
 const statusLine = find("#status")
 
@@ -84,9 +85,12 @@ function run(raw) {
 
   if (command?.name === "clear") {
     log.replaceChildren()
+    welcome.hidden = false
     output.scrollTop = 0
     statusLine.textContent = "Terminal cleared"
   } else {
+    welcome.hidden = true
+
     const article = document.createElement("article")
     const prefix = document.createElement("span")
     prefix.className = "prompt"
@@ -225,7 +229,7 @@ document.addEventListener("click", event => {
 // Welcome screen and initial prompt
 
 const featured = commands.filter(command => command.featured)
-find(".flags").replaceWith(flagList(featured))
+welcome.querySelector(".flags").replaceWith(flagList(featured))
 
 updateEntry()
 focusPrompt()

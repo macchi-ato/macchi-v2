@@ -39,19 +39,19 @@
 
 :root[data-theme="sunrise"] {
   color-scheme: light;
-  --desktop: #fadad1;
-  --dots: #1a1c231a;
-  --panel: #fdf0ed;
-  --chrome: #fadad1;
-  --edge: #1a1c2326;
-  --divider: #f9cbbe;
-  --text: #06060c;
-  --copy: #333333;
-  --muted: #06060cb3;
-  --accent: #da103f;
-  --shadow-ink: #e84a7280;
-  --prompt: #af5427;
-  --link: #8a31b9;
+  --desktop: #FDF0ED;
+  --dots: #c66d252b;
+  --panel: #fff6f4;
+  --chrome: #ffebe5;
+  --edge: #e1d0c5;
+  --divider: #e1d0c5;
+  --text: #47392e;
+  --copy: #6f5948;
+  --muted: #000000b3;
+  --accent: #e54a6e;
+  --shadow-ink: #e9567880;
+  --prompt: #d86328;
+  --link: #0b9696;
   --hover: #f9cbbe80;
   --selection: #f9cec380;
 }
